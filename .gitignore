@@ -1,0 +1,16 @@
+.idea/*
+# All directories starting with build in the repository root
+/build*
+.vscode/*
+*.png
+*.asv
+/documentation
+resources/mvs-model.pt
+*.orig
+__pycache__/
+*.pyc
+*.onnx
+*.engine
+tools/*_trt_engines/
+trajectory_eval_package/SLAM_Evaluation/step2_align_R/build/
+docs/ICRA2027-hhs/

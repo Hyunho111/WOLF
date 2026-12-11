@@ -1,0 +1,57 @@
+{
+  "schema_version": 1,
+  "description": "Model runtime versions and reference engine file identities. Engine hashes identify files, not GPU compatibility. Re-exported engines can have different hashes.",
+  "runtime": {
+    "metric3d": {
+      "python": "3.10.12",
+      "packages": {
+        "torch": "2.9.0+cu128",
+        "torchvision": "0.24.0+cu128",
+        "tensorrt-cu12": "10.15.1.29",
+        "numpy": "2.2.6",
+        "opencv-python": "4.11.0.86",
+        "mmcv": "2.2.0",
+        "mmengine": "0.10.7",
+        "onnx": "1.20.1"
+      }
+    },
+    "da3": {
+      "python": "3.10.12",
+      "packages": {
+        "torch": "2.9.0+cu128",
+        "torchvision": "0.24.0+cu128",
+        "tensorrt-cu12": "10.15.1.29",
+        "numpy": "1.26.4",
+        "opencv-python": "4.11.0.86",
+        "mmcv": "2.2.0",
+        "mmengine": "0.10.7",
+        "onnx": "1.20.1",
+        "omegaconf": "2.3.0"
+      }
+    }
+  },
+  "engines": [
+    {
+      "name": "metric3d_small_616x1064_fp16.engine",
+      "size": 83726604,
+      "sha256": "8d0c1e257a248aac2da0bdc916443da2d41e490f95537fdecfa590137e0f8328"
+    },
+    {
+      "name": "metric3d_giant2_616x1064_fp16.engine",
+      "size": 2777378788,
+      "sha256": "c68e8bece088e5bf3c0bc2d575f305dab957652bb4f879fb09940a5d386c137b"
+    },
+    {
+      "name": "metric3d_large_616x1064_fp16.engine",
+      "size": 836836164,
+      "sha256": "26b9f582e6c6ba985b47fa076e3848e91258372508a3718f6ae19ea643ade0ca"
+    },
+    {
+      "name": "da3_da3metric-large_560x1280_fp16.engine",
+      "size": 681976628,
+      "sha256": "0916808a8c472c8310dfda5a6445392e4eaf561ecbeee98240aa5b428538ef13"
+    }
+  ],
+  "engine_build_gpu": null,
+  "engine_build_tensorrt_version": null
+}

@@ -1,0 +1,286 @@
+{
+  "cu_standard": {
+    "cameras": [
+      {
+        "T_SC": [
+          -0.00680499,
+          -0.0153215,
+          0.99985,
+          1.71239,
+          -0.999977,
+          0.000334627,
+          -0.00680066,
+          0.247401,
+          -0.000230383,
+          -0.999883,
+          -0.0153234,
+          -0.11589,
+          0.0,
+          0.0,
+          0.0,
+          1.0
+        ],
+        "image_dimension": [
+          1280,
+          560
+        ],
+        "distortion_coefficients": [
+          -0.0561430278,
+          0.139525632,
+          -0.0012155907,
+          -0.0009728139,
+          -0.0808781688,
+          0.0,
+          0.0,
+          0.0
+        ],
+        "distortion_type": "plumb_bob8",
+        "focal_length": [
+          816.9037899277,
+          811.5680382849
+        ],
+        "principal_point": [
+          608.5072628169,
+          263.4759976444
+        ],
+        "cam_model": "pinhole",
+        "camera_type": "gray",
+        "bayer_pattern": "rggb",
+        "mapping": false,
+        "mapping_rectification": false,
+        "slam_use": "okvis"
+      }
+    ],
+    "imu_parameters": {
+      "T_BS": [
+        1.0,
+        0.0,
+        0.0,
+        -0.07,
+        0.0,
+        1.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        1.0,
+        1.7,
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ]
+    }
+  },
+  "cu_alternate": {
+    "cameras": [
+      {
+        "T_SC": [
+          -0.00680499,
+          -0.0153215,
+          0.99985,
+          1.71239,
+          -0.999977,
+          0.000334627,
+          -0.00680066,
+          0.247401,
+          -0.000230383,
+          -0.999883,
+          -0.0153234,
+          -0.11589,
+          0.0,
+          0.0,
+          0.0,
+          1.0
+        ],
+        "image_dimension": [
+          1280,
+          560
+        ],
+        "distortion_coefficients": [
+          -0.0500404858,
+          0.1200121717,
+          -0.0006259806,
+          -0.0011825064,
+          -0.063505208,
+          0.0,
+          0.0,
+          0.0
+        ],
+        "distortion_type": "plumb_bob8",
+        "focal_length": [
+          816.4022147406,
+          817.3838856281
+        ],
+        "principal_point": [
+          608.8265842758,
+          266.6886565244
+        ],
+        "cam_model": "pinhole",
+        "camera_type": "gray",
+        "bayer_pattern": "rggb",
+        "mapping": false,
+        "mapping_rectification": false,
+        "slam_use": "okvis"
+      }
+    ],
+    "imu_parameters": {
+      "T_BS": [
+        1.0,
+        0.0,
+        0.0,
+        -0.07,
+        0.0,
+        1.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        1.0,
+        1.7,
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ]
+    }
+  },
+  "msc_rural": {
+    "cameras": [
+      {
+        "T_SC": [
+          0.01180959,
+          0.01045563,
+          0.9998756,
+          0.06,
+          -0.99987721,
+          -0.01017762,
+          0.01191604,
+          0.3,
+          0.01030094,
+          -0.99989354,
+          0.01033414,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          1.0
+        ],
+        "image_dimension": [
+          720,
+          540
+        ],
+        "distortion_coefficients": [
+          -0.220566189061,
+          0.102696172816,
+          0.0,
+          0.0
+        ],
+        "distortion_type": "radialtangential",
+        "focal_length": [
+          647.42955133,
+          647.909150379
+        ],
+        "principal_point": [
+          374.754981608,
+          266.214772069
+        ],
+        "cam_model": "pinhole",
+        "camera_type": "gray",
+        "bayer_pattern": "rggb",
+        "mapping": false,
+        "mapping_rectification": false,
+        "slam_use": "okvis"
+      }
+    ],
+    "imu_parameters": {
+      "T_BS": [
+        1.0,
+        0.0,
+        0.0,
+        1.52,
+        0.0,
+        1.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        1.0,
+        1.69,
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ]
+    }
+  },
+  "msc_urban": {
+    "cameras": [
+      {
+        "T_SC": [
+          0.01751835,
+          0.00907053,
+          0.9998054,
+          0.06,
+          -0.99977831,
+          -0.0115236,
+          0.01762242,
+          0.3,
+          0.0116812,
+          -0.99989246,
+          0.00886663,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          1.0
+        ],
+        "image_dimension": [
+          720,
+          540
+        ],
+        "distortion_coefficients": [
+          -0.233159251613,
+          0.142542553331,
+          0.0,
+          0.0
+        ],
+        "distortion_type": "radialtangential",
+        "focal_length": [
+          646.955997073,
+          647.313486651
+        ],
+        "principal_point": [
+          374.83520675,
+          274.110353312
+        ],
+        "cam_model": "pinhole",
+        "camera_type": "gray",
+        "bayer_pattern": "rggb",
+        "mapping": false,
+        "mapping_rectification": false,
+        "slam_use": "okvis"
+      }
+    ],
+    "imu_parameters": {
+      "T_BS": [
+        1.0,
+        0.0,
+        0.0,
+        1.52,
+        0.0,
+        1.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        1.0,
+        1.69,
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ]
+    }
+  }
+}

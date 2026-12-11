@@ -1,0 +1,179 @@
+{
+  "datasets": {
+    "cu": {
+      "ground_normal_parameters": {
+        "vehicle_wheelbase_m": 2.78
+      },
+      "wheel_parameters": {
+        "encoder_resolution": 4096,
+        "left_wheel_diameter": 0.623479,
+        "right_wheel_diameter": 0.622806,
+        "wheel_base": 1.52439
+      }
+    },
+    "msc": {
+      "ground_normal_parameters": {
+        "vehicle_wheelbase_m": 2.7
+      },
+      "wheel_parameters": {
+        "encoder_resolution": 1000,
+        "left_wheel_diameter": 0.3183098862,
+        "right_wheel_diameter": 0.3183098862,
+        "wheel_base": 1.564,
+        "wheel_input_mode": "speed",
+        "wheel_speed_noise_std_mps": 0.1
+      }
+    }
+  },
+  "normal": {
+    "sparse": {
+      "ground_normal_parameters": {
+        "knot_ds_m": 2.0,
+        "match_s_epsilon_m": 15.0
+      }
+    },
+    "dense": {
+      "ground_normal_parameters": {
+        "knot_ds_m": 0.5,
+        "match_s_epsilon_m": 5.0
+      }
+    }
+  },
+  "methods": {
+    "wolf": {
+      "ground_normal_parameters": {
+        "tmp_dir": "@OUTPUT@/worker_tmp",
+        "use": 1
+      }
+    },
+    "flat": {
+      "ground_normal_parameters": {
+        "tmp_dir": "",
+        "use": 0
+      },
+      "wheel_parameters": {
+        "wheel_factor_model": "flat_se3"
+      }
+    },
+    "planar": {
+      "ground_normal_parameters": {
+        "tmp_dir": "",
+        "use": 0
+      },
+      "wheel_parameters": {
+        "wheel_factor_model": "planar_se2"
+      }
+    },
+    "rosem": {
+      "ground_normal_parameters": {
+        "tmp_dir": "",
+        "use": 0
+      },
+      "wheel_parameters": {
+        "wheel_factor_model": "rose_minus"
+      }
+    }
+  },
+  "models": {
+    "wolf": {
+      "parameters": {
+        "ground_normal_parameters": {
+          "metric3d_cfg_file": "mono/configs/HourglassDecoder/vit.raft5.small.py",
+          "metric3d_ckpt_file": "weight/metric_depth_vit_small_800k.pth",
+          "metric3d_input_h": 616,
+          "metric3d_input_w": 1064,
+          "metric3d_root": "@MODEL_ROOT@",
+          "metric3d_trt_engine_file": "@ENGINE_DIR@/metric3d_small_616x1064_fp16.engine",
+          "python_executable": "@MODEL_PYTHON@",
+          "worker_script": "@REPO@/tools/metric3d_ground_normal_worker.py"
+        }
+      },
+      "model": "metric3d",
+      "engine": "metric3d_small_616x1064_fp16.engine",
+      "environment": {}
+    },
+    "none": {
+      "parameters": {
+        "ground_normal_parameters": {
+          "python_executable": ""
+        }
+      },
+      "model": null,
+      "engine": null,
+      "environment": {}
+    },
+    "da3l": {
+      "parameters": {
+        "ground_normal_parameters": {
+          "metric3d_cfg_file": "da3metric-large",
+          "metric3d_ckpt_file": "depth-anything/DA3METRIC-LARGE",
+          "metric3d_input_h": 560,
+          "metric3d_input_w": 1280,
+          "metric3d_root": "@MODEL_ROOT@/src",
+          "metric3d_trt_engine_file": "@ENGINE_DIR@/da3_da3metric-large_560x1280_fp16.engine",
+          "python_executable": "/bin/bash",
+          "worker_script": "@REPO@/tools/model_launchers/run_da3.sh"
+        }
+      },
+      "model": "da3",
+      "engine": "da3_da3metric-large_560x1280_fp16.engine",
+      "environment": {}
+    },
+    "mg": {
+      "parameters": {
+        "ground_normal_parameters": {
+          "metric3d_cfg_file": "mono/configs/HourglassDecoder/vit.raft5.giant2.py",
+          "metric3d_ckpt_file": "weight/metric_depth_vit_giant2_800k.pth",
+          "metric3d_input_h": 616,
+          "metric3d_input_w": 1064,
+          "metric3d_root": "@MODEL_ROOT@",
+          "metric3d_trt_engine_file": "@ENGINE_DIR@/metric3d_giant2_616x1064_fp16.engine",
+          "python_executable": "@MODEL_PYTHON@",
+          "worker_script": "@REPO@/tools/metric3d_ground_normal_worker.py"
+        }
+      },
+      "model": "metric3d",
+      "engine": "metric3d_giant2_616x1064_fp16.engine",
+      "environment": {}
+    },
+    "ml": {
+      "parameters": {
+        "ground_normal_parameters": {
+          "metric3d_cfg_file": "mono/configs/HourglassDecoder/vit.raft5.large.py",
+          "metric3d_ckpt_file": "weight/metric_depth_vit_large_800k.pth",
+          "metric3d_input_h": 616,
+          "metric3d_input_w": 1064,
+          "metric3d_root": "@MODEL_ROOT@",
+          "metric3d_trt_engine_file": "@ENGINE_DIR@/metric3d_large_616x1064_fp16.engine",
+          "python_executable": "@MODEL_PYTHON@",
+          "worker_script": "@REPO@/tools/metric3d_ground_normal_worker.py"
+        }
+      },
+      "model": "metric3d",
+      "engine": "metric3d_large_616x1064_fp16.engine",
+      "environment": {}
+    }
+  },
+  "dataset_model": {
+    "cu_active": {
+      "ground_normal_parameters": {
+        "cam_height_override_m": 1.58411
+      }
+    },
+    "cu_none": {
+      "ground_normal_parameters": {
+        "cam_height_override_m": 0.0
+      }
+    },
+    "msc_none": {
+      "ground_normal_parameters": {
+        "cam_height_override_m": 1.69
+      }
+    },
+    "msc_active": {
+      "ground_normal_parameters": {
+        "cam_height_override_m": 1.69
+      }
+    }
+  }
+}

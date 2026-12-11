@@ -1,0 +1,179 @@
+diff --git a/mono/model/backbones/ViT_DINO.py b/mono/model/backbones/ViT_DINO.py
+index 6ba2d39..5bd64d8 100644
+--- a/mono/model/backbones/ViT_DINO.py
++++ b/mono/model/backbones/ViT_DINO.py
+@@ -302,19 +302,42 @@ class Attention(nn.Module):
+ class MemEffAttention(Attention):
+     def forward(self, x: Tensor, attn_bias=None) -> Tensor:
+         if not XFORMERS_AVAILABLE:
+-        #if True:
+-            assert attn_bias is None, "xFormers is required for nested tensors usage"
++            # xFormers is required for nested tensors usage (BlockDiagonalMask, etc).
++            # For standard dense attention (attn_bias is None or a Tensor), fall back safely.
++            if attn_bias is not None and not isinstance(attn_bias, torch.Tensor):
++                raise AssertionError("xFormers is required for nested tensors usage")
+             return super().forward(x, attn_bias)
+ 
+         B, N, C = x.shape
+         qkv = self.qkv(x).reshape(B, N, 3, self.num_heads, C // self.num_heads)
+ 
+         q, k, v = unbind(qkv, 2)
+-        if attn_bias is not None:
+-            x = memory_efficient_attention(q, k, v, attn_bias=attn_bias[:, :, :N])
+-        else:
+-            x = memory_efficient_attention(q, k, v)
+-        x = x.reshape([B, N, C])
++        try:
++            if attn_bias is not None:
++                x = memory_efficient_attention(q, k, v, attn_bias=attn_bias[:, :, :N])
++            else:
++                x = memory_efficient_attention(q, k, v)
++            x = x.reshape([B, N, C])
++        except (NotImplementedError, RuntimeError):
++            # Some GPU / dtype combinations have no matching xFormers kernel.
++            # Fall back to PyTorch SDPA when possible.
++            if hasattr(F, "scaled_dot_product_attention") and (attn_bias is None or isinstance(attn_bias, torch.Tensor)):
++                q_ = q.permute(0, 2, 1, 3)  # [B, H, N, D]
++                k_ = k.permute(0, 2, 1, 3)
++                v_ = v.permute(0, 2, 1, 3)
++                attn_mask = None
++                if isinstance(attn_bias, torch.Tensor):
++                    bias = attn_bias
++                    if bias.dim() == 4:
++                        bias = bias[:, :, :N, :N]
++                    elif bias.dim() == 3:
++                        bias = bias[:, :, :N]
++                    attn_mask = bias
++                x = F.scaled_dot_product_attention(q_, k_, v_, attn_mask=attn_mask, dropout_p=0.0, is_causal=False)
++                x = x.permute(0, 2, 1, 3).reshape(B, N, C)
++            else:
++                # As a last resort, use the original (non-xFormers) implementation.
++                x = super().forward(x, attn_bias)
+ 
+         x = self.proj(x)
+         x = self.proj_drop(x)
+diff --git a/mono/model/backbones/ViT_DINO_reg.py b/mono/model/backbones/ViT_DINO_reg.py
+index 3fc9fd6..d07f5bf 100644
+--- a/mono/model/backbones/ViT_DINO_reg.py
++++ b/mono/model/backbones/ViT_DINO_reg.py
+@@ -458,8 +458,10 @@ class Attention(nn.Module):
+ class MemEffAttention(Attention):
+     def forward(self, x: Tensor, attn_bias=None) -> Tensor:
+         if not XFORMERS_AVAILABLE:
+-        #if True:
+-            assert attn_bias is None, "xFormers is required for nested tensors usage"
++            # xFormers is required for nested tensors usage (BlockDiagonalMask, etc).
++            # For standard dense attention (attn_bias is None or a Tensor), fall back safely.
++            if attn_bias is not None and not isinstance(attn_bias, torch.Tensor):
++                raise AssertionError("xFormers is required for nested tensors usage")
+             return super().forward(x, attn_bias)
+ 
+         B, N, C = x.shape
+@@ -469,11 +471,32 @@ class MemEffAttention(Attention):
+             qkv = self.qkv(x).reshape(B, N, 3, self.num_heads, C // self.num_heads)
+ 
+         q, k, v = unbind(qkv, 2)
+-        if attn_bias is not None:
+-            x = memory_efficient_attention(q, k, v, attn_bias=attn_bias[:, :, :N])
+-        else:
+-            x = memory_efficient_attention(q, k, v)
+-        x = x.reshape([B, N, C])
++        try:
++            if attn_bias is not None:
++                x = memory_efficient_attention(q, k, v, attn_bias=attn_bias[:, :, :N])
++            else:
++                x = memory_efficient_attention(q, k, v)
++            x = x.reshape([B, N, C])
++        except (NotImplementedError, RuntimeError):
++            # Some GPU / dtype combinations have no matching xFormers kernel.
++            # Fall back to PyTorch SDPA when possible.
++            if hasattr(F, "scaled_dot_product_attention") and (attn_bias is None or isinstance(attn_bias, torch.Tensor)):
++                q_ = q.permute(0, 2, 1, 3)  # [B, H, N, D]
++                k_ = k.permute(0, 2, 1, 3)
++                v_ = v.permute(0, 2, 1, 3)
++                attn_mask = None
++                if isinstance(attn_bias, torch.Tensor):
++                    bias = attn_bias
++                    if bias.dim() == 4:
++                        bias = bias[:, :, :N, :N]
++                    elif bias.dim() == 3:
++                        bias = bias[:, :, :N]
++                    attn_mask = bias
++                x = F.scaled_dot_product_attention(q_, k_, v_, attn_mask=attn_mask, dropout_p=0.0, is_causal=False)
++                x = x.permute(0, 2, 1, 3).reshape(B, N, C)
++            else:
++                # As a last resort, use the original (non-xFormers) implementation.
++                x = super().forward(x, attn_bias)
+ 
+         x = self.proj(x)
+         if self.tuning_mode == 'ssf':
+diff --git a/requirements_v2.txt b/requirements_v2.txt
+index 7467132..8aa7eca 100644
+--- a/requirements_v2.txt
++++ b/requirements_v2.txt
+@@ -1,8 +1,8 @@
+-torch == 2.0.1
+-torchvision == 0.15.2
++# torch == 2.0.1
++# torchvision == 0.15.2
+ opencv-python
+ numpy == 1.23.1
+-xformers == 0.0.21
++xformers # == 0.0.21
+ Pillow
+ DateTime
+ matplotlib
+diff --git a/training/mono/model/backbones/ViT_DINO_reg.py b/training/mono/model/backbones/ViT_DINO_reg.py
+index 3c27624..017888e 100644
+--- a/training/mono/model/backbones/ViT_DINO_reg.py
++++ b/training/mono/model/backbones/ViT_DINO_reg.py
+@@ -302,19 +302,42 @@ class Attention(nn.Module):
+ class MemEffAttention(Attention):
+     def forward(self, x: Tensor, attn_bias=None) -> Tensor:
+         if not XFORMERS_AVAILABLE:
+-        #if True:
+-            assert attn_bias is None, "xFormers is required for nested tensors usage"
++            # xFormers is required for nested tensors usage (BlockDiagonalMask, etc).
++            # For standard dense attention (attn_bias is None or a Tensor), fall back safely.
++            if attn_bias is not None and not isinstance(attn_bias, torch.Tensor):
++                raise AssertionError("xFormers is required for nested tensors usage")
+             return super().forward(x, attn_bias)
+ 
+         B, N, C = x.shape
+         qkv = self.qkv(x).reshape(B, N, 3, self.num_heads, C // self.num_heads)
+ 
+         q, k, v = unbind(qkv, 2)
+-        if attn_bias is not None:
+-            x = memory_efficient_attention(q, k, v, attn_bias=attn_bias[:, :, :N])
+-        else:
+-            x = memory_efficient_attention(q, k, v)
+-        x = x.reshape([B, N, C])
++        try:
++            if attn_bias is not None:
++                x = memory_efficient_attention(q, k, v, attn_bias=attn_bias[:, :, :N])
++            else:
++                x = memory_efficient_attention(q, k, v)
++            x = x.reshape([B, N, C])
++        except (NotImplementedError, RuntimeError):
++            # Some GPU / dtype combinations have no matching xFormers kernel.
++            # Fall back to PyTorch SDPA when possible.
++            if hasattr(F, "scaled_dot_product_attention") and (attn_bias is None or isinstance(attn_bias, torch.Tensor)):
++                q_ = q.permute(0, 2, 1, 3)  # [B, H, N, D]
++                k_ = k.permute(0, 2, 1, 3)
++                v_ = v.permute(0, 2, 1, 3)
++                attn_mask = None
++                if isinstance(attn_bias, torch.Tensor):
++                    bias = attn_bias
++                    if bias.dim() == 4:
++                        bias = bias[:, :, :N, :N]
++                    elif bias.dim() == 3:
++                        bias = bias[:, :, :N]
++                    attn_mask = bias
++                x = F.scaled_dot_product_attention(q_, k_, v_, attn_mask=attn_mask, dropout_p=0.0, is_causal=False)
++                x = x.permute(0, 2, 1, 3).reshape(B, N, C)
++            else:
++                # As a last resort, use the original (non-xFormers) implementation.
++                x = super().forward(x, attn_bias)
+ 
+         x = self.proj(x)
+         x = self.proj_drop(x)

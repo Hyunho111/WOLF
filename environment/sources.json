@@ -1,0 +1,103 @@
+{
+  "schema_version": 1,
+  "description": "Dependency and model source pins, included patches and file identities. Not an installation lock or a weight manifest.",
+  "dependencies": [
+    {
+      "path": "external/DBoW2",
+      "parent_module": "<root>",
+      "url": "https://github.com/dorian3d/DBoW2.git",
+      "commit": "3924753db6145f12618e7de09b7e6b258db93c6e",
+      "configure_copy": {
+        "source": "external/patches/DBoW2/CMakeLists.txt",
+        "destination": "external/DBoW2/CMakeLists.txt",
+        "sha256": "cd8d67d44091fd62ed2273768ec52ced220028a9a3758b2832d0709446ef061e"
+      }
+    },
+    {
+      "path": "external/brisk",
+      "parent_module": "<root>",
+      "url": "https://github.com/smartroboticslab/brisk",
+      "commit": "1ef8b42a5c2fdd0e0c976f3ab7b179806381f570"
+    },
+    {
+      "path": "external/ceres-solver",
+      "parent_module": "<root>",
+      "url": "https://ceres-solver.googlesource.com/ceres-solver",
+      "commit": "85331393dc0dff09f6fb9903ab0c4bfa3e134b01"
+    },
+    {
+      "path": "external/googletest",
+      "parent_module": "<root>",
+      "url": "https://github.com/google/googletest.git",
+      "commit": "58d77fa8070e8cec2dc1ed015d66b454c8d78850"
+    },
+    {
+      "path": "external/opengv",
+      "parent_module": "<root>",
+      "url": "https://github.com/laurentkneip/opengv",
+      "commit": "91f4b19c73450833a40e463ad3648aae80b3a7f3",
+      "configure_copy": {
+        "source": "external/patches/opengv/CMakeLists.txt",
+        "destination": "external/opengv/CMakeLists.txt",
+        "sha256": "2a9263e3449770e007e6d0f59e243ca7ab2e2f447b1b76e5348c99ae76022374"
+      }
+    },
+    {
+      "path": "external/opengv/python/pybind11",
+      "parent_module": "external/opengv",
+      "url": "https://github.com/pybind/pybind11.git",
+      "commit": "9a19306fbf30642ca331d0ec88e7da54a96860f9"
+    },
+    {
+      "path": "external/opengv/python/pybind11/tools/clang",
+      "parent_module": "external/opengv/python/pybind11",
+      "url": "https://github.com/wjakob/clang-cindex-python3",
+      "commit": "6a00cbc4a9b8e68b71caf7f774b3f9c753ae84d5"
+    },
+    {
+      "path": "supereight2",
+      "parent_module": "<root>",
+      "url": "https://github.com/ethz-mrl/supereight2.git",
+      "commit": "f98c56405e83605334da691f22a88dae84ffe6f1"
+    },
+    {
+      "path": "supereight2/third_party/googletest",
+      "parent_module": "supereight2",
+      "url": "https://github.com/google/googletest.git",
+      "commit": "e2239ee6043f73722e7aa812a459f54a28552929"
+    },
+    {
+      "path": "supereight2/third_party/srl_projection",
+      "parent_module": "supereight2",
+      "url": "https://github.com/smartroboticslab/srl-projection",
+      "commit": "2f1de25fff2a5f4351344a60cd5ee8fc42f971c7"
+    }
+  ],
+  "model_sources": {
+    "metric3d": {
+      "url": "https://github.com/YvanYin/Metric3D.git",
+      "commit": "eb5b6fac0dc155e4e52f576e304fbf11655ff339",
+      "tracked_patch": "patches/metric3d-local-tracked.patch",
+      "patch_sha256": "fc17d15854a50c011f503da30951e38267cc140df43106970c1dbe01e3957ae9",
+      "license_copy": "patches/METRIC3D_LICENSE",
+      "patched_files_sha256": {
+        "mono/model/backbones/ViT_DINO.py": "e7f79920d0e1f02075d16590d6d2f3a860826036d50277bc9cf1d1f45375a897",
+        "mono/model/backbones/ViT_DINO_reg.py": "195844edc8e11b946583bef2d780a6fe0039e4882d8bfbbc27727feb4e5d6f88",
+        "requirements_v2.txt": "240411ccbac028f77813e87591a4d4c1779334be51bc79e253c6d3c0c64b224f",
+        "training/mono/model/backbones/ViT_DINO_reg.py": "9e93bdc637ccc5882cdb35bc30c7c0c0f47512838057fb2f48475c0caa8c8fe9"
+      }
+    },
+    "da3": {
+      "url": "https://github.com/ByteDance-Seed/Depth-Anything-3.git",
+      "commit": "2c21ea849ceec7b469a3e62ea0c0e270afc3281a",
+      "tracked_patch": null,
+      "optional_submodules": [
+        {
+          "path": "da3_streaming/loop_utils/salad",
+          "url": "https://github.com/serizba/salad.git",
+          "commit": "6aede13a3f6c25750bf7fde10209c06cb73060bb"
+        }
+      ]
+    }
+  }
+}

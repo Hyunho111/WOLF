@@ -1,0 +1,254 @@
+{
+  "cu_u19": {
+    "dataset": "cu",
+    "label": "Complex Urban 19",
+    "calibration": "cu_standard",
+    "normal": "sparse",
+    "variants": [
+      "flat",
+      "planar",
+      "rosem",
+      "wolf"
+    ]
+  },
+  "cu_u20": {
+    "dataset": "cu",
+    "label": "Complex Urban 20",
+    "calibration": "cu_standard",
+    "normal": "sparse",
+    "variants": [
+      "flat",
+      "planar",
+      "rosem",
+      "wolf"
+    ]
+  },
+  "cu_u21": {
+    "dataset": "cu",
+    "label": "Complex Urban 21",
+    "calibration": "cu_standard",
+    "normal": "sparse",
+    "variants": [
+      "da3l",
+      "flat",
+      "mg",
+      "ml",
+      "planar",
+      "rosem",
+      "wolf"
+    ]
+  },
+  "cu_u22": {
+    "dataset": "cu",
+    "label": "Complex Urban 22",
+    "calibration": "cu_standard",
+    "normal": "sparse",
+    "variants": [
+      "flat",
+      "planar",
+      "rosem",
+      "wolf"
+    ]
+  },
+  "cu_u23": {
+    "dataset": "cu",
+    "label": "Complex Urban 23",
+    "calibration": "cu_standard",
+    "normal": "sparse",
+    "variants": [
+      "flat",
+      "planar",
+      "rosem",
+      "wolf"
+    ]
+  },
+  "cu_u24": {
+    "dataset": "cu",
+    "label": "Complex Urban 24",
+    "calibration": "cu_standard",
+    "normal": "sparse",
+    "variants": [
+      "da3l",
+      "flat",
+      "mg",
+      "ml",
+      "planar",
+      "rosem",
+      "wolf"
+    ]
+  },
+  "cu_u26": {
+    "dataset": "cu",
+    "label": "Complex Urban 26",
+    "calibration": "cu_standard",
+    "normal": "dense",
+    "variants": [
+      "flat",
+      "planar",
+      "rosem",
+      "wolf"
+    ]
+  },
+  "cu_u27": {
+    "dataset": "cu",
+    "label": "Complex Urban 27",
+    "calibration": "cu_standard",
+    "normal": "dense",
+    "variants": [
+      "flat",
+      "planar",
+      "rosem",
+      "wolf"
+    ]
+  },
+  "cu_u29": {
+    "dataset": "cu",
+    "label": "Complex Urban 29",
+    "calibration": "cu_standard",
+    "normal": "dense",
+    "variants": [
+      "flat",
+      "planar",
+      "rosem",
+      "wolf"
+    ]
+  },
+  "cu_u30": {
+    "dataset": "cu",
+    "label": "Complex Urban 30",
+    "calibration": "cu_standard",
+    "normal": "dense",
+    "variants": [
+      "flat",
+      "planar",
+      "rosem",
+      "wolf"
+    ]
+  },
+  "cu_u32": {
+    "dataset": "cu",
+    "label": "Complex Urban 32",
+    "calibration": "cu_standard",
+    "normal": "dense",
+    "variants": [
+      "da3l",
+      "flat",
+      "mg",
+      "ml",
+      "planar",
+      "rosem",
+      "wolf"
+    ]
+  },
+  "cu_u33": {
+    "dataset": "cu",
+    "label": "Complex Urban 33",
+    "calibration": "cu_standard",
+    "normal": "dense",
+    "variants": [
+      "flat",
+      "planar",
+      "rosem",
+      "wolf"
+    ]
+  },
+  "cu_u37": {
+    "dataset": "cu",
+    "label": "Complex Urban 37",
+    "calibration": "cu_standard",
+    "normal": "sparse",
+    "variants": [
+      "flat",
+      "planar",
+      "rosem",
+      "wolf"
+    ]
+  },
+  "cu_u38": {
+    "dataset": "cu",
+    "label": "Complex Urban 38",
+    "calibration": "cu_alternate",
+    "normal": "dense",
+    "variants": [
+      "da3l",
+      "flat",
+      "mg",
+      "ml",
+      "planar",
+      "rosem",
+      "wolf"
+    ]
+  },
+  "msc_rural_a0": {
+    "dataset": "msc",
+    "label": "MSC RURAL_A0 (speed input)",
+    "calibration": "msc_rural",
+    "normal": "dense",
+    "variants": [
+      "flat",
+      "planar",
+      "rosem",
+      "wolf"
+    ]
+  },
+  "msc_rural_a1": {
+    "dataset": "msc",
+    "label": "MSC RURAL_A1 (speed input)",
+    "calibration": "msc_rural",
+    "normal": "dense",
+    "variants": [
+      "flat",
+      "planar",
+      "rosem",
+      "wolf"
+    ]
+  },
+  "msc_rural_b0": {
+    "dataset": "msc",
+    "label": "MSC RURAL_B0 (speed input)",
+    "calibration": "msc_rural",
+    "normal": "dense",
+    "variants": [
+      "flat",
+      "planar",
+      "rosem",
+      "wolf"
+    ]
+  },
+  "msc_urban_a0": {
+    "dataset": "msc",
+    "label": "MSC URBAN_A0 (speed input)",
+    "calibration": "msc_urban",
+    "normal": "dense",
+    "variants": [
+      "flat",
+      "planar",
+      "rosem",
+      "wolf"
+    ]
+  },
+  "msc_urban_a1": {
+    "dataset": "msc",
+    "label": "MSC URBAN_A1 (speed input)",
+    "calibration": "msc_urban",
+    "normal": "dense",
+    "variants": [
+      "flat",
+      "planar",
+      "rosem",
+      "wolf"
+    ]
+  },
+  "msc_urban_h0": {
+    "dataset": "msc",
+    "label": "MSC URBAN_H0 (speed input)",
+    "calibration": "msc_urban",
+    "normal": "dense",
+    "variants": [
+      "flat",
+      "planar",
+      "rosem",
+      "wolf"
+    ]
+  }
+}
