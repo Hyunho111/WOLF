@@ -1,10 +1,23 @@
+# syntax=docker/dockerfile:1
 # Build from the WOLF repository root with populated submodules.
 FROM nvidia/cuda:12.8.1-devel-ubuntu22.04@sha256:a99a1860ba8e2916e5c3e73b72ec4c4301653a84586e05bfc9a2aa2d58027e97
 
 ARG BUILD_JOBS=4
 ENV DEBIAN_FRONTEND=noninteractive
-RUN apt-get -o Acquire::Retries=5 update \
-    && apt-get -o Acquire::Retries=5 install -y --no-install-recommends \
+RUN --mount=type=cache,id=wolf-jammy-amd64-apt,target=/var/cache/apt,sharing=locked \
+    rm -f /etc/apt/apt.conf.d/docker-clean \
+    && if [ ! -s /etc/ssl/certs/ca-certificates.crt ]; then \
+         apt-get -o Acquire::Retries=5 update \
+         && apt-get -o Acquire::Retries=5 -o APT::Keep-Downloaded-Packages=true \
+              install -y --no-install-recommends ca-certificates; \
+       fi \
+    && find /etc/apt -type f \( -name sources.list -o -name '*.list' -o -name '*.sources' \) \
+         -exec sed -i \
+           -e 's|http://archive\.ubuntu\.com/ubuntu|https://archive.ubuntu.com/ubuntu|g' \
+           -e 's|http://security\.ubuntu\.com/ubuntu|https://security.ubuntu.com/ubuntu|g' {} + \
+    && apt-get -o Acquire::Retries=5 update \
+    && apt-get -o Acquire::Retries=5 -o APT::Keep-Downloaded-Packages=true \
+         install -y --no-install-recommends \
       ca-certificates build-essential git pkg-config \
       python3-dev python3-venv python3-pip \
       libatlas-base-dev libeigen3-dev libgoogle-glog-dev libgflags-dev \

@@ -1,6 +1,6 @@
 # Docker build and execution
 
-Run these commands on a **Linux x86_64 host** with Docker, Python 3, an NVIDIA
+Run these commands on a **Linux x86_64 host** with BuildKit-enabled Docker, Python 3, an NVIDIA
 driver compatible with CUDA 12.8, and the
 [NVIDIA Container Toolkit](https://docs.nvidia.com/datacenter/cloud-native/container-toolkit/latest/install-guide.html).
 The host does not need a CUDA toolkit or model Python environment.
@@ -35,9 +35,13 @@ APT packages and transitive Python dependencies are not fully hash-locked.
 engine or run the estimator. Complete these checks on the target host before
 running a sequence. An end-to-end Docker run has not yet been validated.
 
-If a package download times out, rerun the same build command after checking
-host connectivity. APT retries failed downloads up to five times; a persistent
-failure still stops the build. Do not skip a failed dependency installation.
+Ubuntu packages are downloaded over HTTPS with certificate and package-signature
+verification. If the base image lacks CA certificates, only their bootstrap uses
+its original repositories before switching the Ubuntu URLs to HTTPS. APT retries
+failed downloads up to five times and keeps downloaded packages in a locked
+BuildKit cache. If a download fails, check host connectivity and rerun the same
+build command; the cache can reuse packages already downloaded. Persistent
+failures stop the build. Do not skip a failed dependency installation.
 
 ## Run an existing TensorRT engine
 
