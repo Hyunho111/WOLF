@@ -78,19 +78,49 @@ The source/weight/data terms and any engine distribution must be checked for
 the specific delivered artifacts. No model weights, engines or dataset files
 are included in this repository.
 
-## Engine regeneration
+## Prepare new engines
 
-If regeneration is needed, use a new engine directory to preserve existing assets:
+The Docker workflow creates one selected engine from verified official weights:
 
 ```bash
-METRIC3D_PYTHON=/path/to/metric3d-venv/bin/python METRIC3D_ROOT="$METRIC3D_ROOT" \
-  ENGINE_DIR=/path/to/new/metric3d-engines bash tools/build_metric3d_tensorrt_engines.sh
-DA3_PYTHON=/path/to/da3-venv/bin/python DA3_ROOT="$DA3_ROOT" \
-  ENGINE_DIR=/path/to/new/da3-engines bash tools/build_depth_anything3_tensorrt_engine.sh
+python3 docker/prepare_model.py --model metric3d-small --output "$HOME/wolf-models/metric3d-small"
 ```
 
-Metric3D export expects `weight/metric_depth_vit_{small,large,giant2}_800k.pth`
-under its source root; the DA3 wrapper uses `depth-anything/DA3METRIC-LARGE`.
-Weights must be obtained separately under their own terms. Export dependencies are not installed by these commands or by the TensorRT
-runtime environment. Verify export dependencies and engine compatibility on the
-target system; these wrappers do not guarantee portability across GPUs.
+Build `wolf:local` and `wolf:model-tools` first as described in [DOCKER.md](DOCKER.md).
+Choose `metric3d-small`, `metric3d-large`, `metric3d-giant2` or `da3-large`.
+[environment/model-assets.json](environment/model-assets.json) pins source commits,
+weight revisions, URLs, sizes and SHA256 hashes. This is separate from the
+reference engine identities in [environment/models.json](environment/models.json).
+
+The command downloads only the selected model, verifies its source patch and
+weights, then runs ONNX export and TensorRT generation in a container with no
+network. Missing inference parameters or unexpected Metric3D keys stop export
+and are recorded. The pinned model's unused training mask token is the sole
+allowed missing key; its initialized value and inference calculation are unchanged.
+DA3 accepts only a verified local
+checkpoint directory. Engine inference is checked through the production worker
+runner in both preparation and runtime images. Output names and resolutions
+match the preset catalog. A probe is not an accuracy evaluation.
+
+The output directory must be new. Source, weights, ONNX, engine, logs and
+`engine-manifest.json` are retained there. Generation does not overwrite the
+reference assets or claim that a newly generated engine has their old hash.
+Rebuilt FP16 engines can also differ numerically; the preparation checks do not
+certify bit-identical outputs or matching trajectory accuracy.
+Model variants differ substantially in memory and export time; prepare one at a
+time. No minimum VRAM guarantee is implied.
+
+For native export, install the matching runtime described in INSTALLATION.md
+and the additional packages in `docker/requirements-export.txt` into that model's
+Python environment, preserving its NumPy/Torch/TensorRT versions. Then use:
+
+```bash
+python3 tools/prepare_model.py --phase download --model metric3d-small --output /absolute/path/to/new/assets
+python3 tools/prepare_model.py --phase build --model metric3d-small --output /absolute/path/to/new/assets --model-python /absolute/path/to/model-venv/bin/python
+```
+
+The native helper disables Hugging Face online lookup during build; unlike the
+Docker wrapper, it does not isolate the host network. Export dependencies are
+not part of the minimal runtime installation. The older all-variant Metric3D
+build script remains available for already prepared model trees. The DA3 build
+script requires `DA3_CKPT` to name a verified local checkpoint directory.

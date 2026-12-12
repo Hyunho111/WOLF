@@ -43,8 +43,9 @@ interpreter with `--model-python`; do not activate both environments together.
 | opencv-python | 4.11.0.86 | 4.11.0.86 |
 
 [environment/models.json](environment/models.json) retains model package
-versions and engine sizes/SHA256. The Docker requirements cover TensorRT
-execution; source-model inference and export need their own dependencies.
+versions and engine sizes/SHA256. The Docker runtime requirements cover TensorRT
+execution; the optional `model-tools` target adds the export dependencies in
+`docker/requirements-export.txt`. See [DOCKER.md](DOCKER.md) for engine preparation.
 
 ## Model and engine paths
 

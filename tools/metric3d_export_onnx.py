@@ -14,6 +14,7 @@ from __future__ import annotations
 
 import argparse
 import contextlib
+import json
 import os
 import sys
 from pathlib import Path
@@ -127,7 +128,6 @@ def main() -> int:
     except Exception:
         from mmengine import Config
     from mono.model.monodepth_model import get_configured_monodepth_model
-    from mono.utils.running import load_ckpt
 
     cfg_file = _resolve_path(args.cfg_file, metric3d_root=metric3d_root)
     ckpt_file = _resolve_path(args.ckpt_file, metric3d_root=metric3d_root)
@@ -148,7 +148,17 @@ def main() -> int:
     cfg.distributed = False
     base_model = get_configured_monodepth_model(cfg)
     dp_model = torch.nn.DataParallel(base_model).to(device)
-    dp_model, _, _, _ = load_ckpt(ckpt_file, dp_model, strict_match=False)
+    checkpoint = torch.load(ckpt_file, map_location="cpu", weights_only=True)
+    loaded = dp_model.module.load_state_dict(checkpoint['model_state_dict'], strict=False)
+    load_report = {'missing_keys': list(loaded.missing_keys), 'unexpected_keys': list(loaded.unexpected_keys)}
+    # The pinned Metric3D inference calls encoder(input) with masks=None.
+    # Its training-only mask token is absent from the official small checkpoint.
+    allowed_missing = {'depth_model.encoder.mask_token'}
+    load_report['unused_mask_token_keys'] = sorted(set(loaded.missing_keys) & allowed_missing)
+    Path(output_onnx + '.checkpoint.json').write_text(json.dumps(load_report, indent=2) + '\n')
+    del checkpoint
+    if set(loaded.missing_keys) - allowed_missing or loaded.unexpected_keys:
+        raise RuntimeError('Checkpoint does not exactly match the selected model: ' + json.dumps(load_report))
     model = dp_model.module
     model.eval()
 

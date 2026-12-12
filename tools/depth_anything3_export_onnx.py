@@ -30,7 +30,7 @@ def parse_args() -> argparse.Namespace:
     p = argparse.ArgumentParser()
     p.add_argument("--metric3d_root", type=str, required=True)
     p.add_argument("--cfg_file", type=str, default="da3metric-large")
-    p.add_argument("--ckpt_file", type=str, default="depth-anything/DA3METRIC-LARGE")
+    p.add_argument("--ckpt_file", type=str, required=True, help="Verified local checkpoint directory")
     p.add_argument("--output_onnx", type=str, required=True)
     p.add_argument("--input_h", type=int, default=560)
     p.add_argument("--input_w", type=int, default=1280)
@@ -100,12 +100,11 @@ def main() -> int:
             ckpt_path = Path(ckpt_spec).expanduser().resolve()
         except Exception:
             ckpt_path = None
-        if ckpt_path is not None and ckpt_path.exists():
-            api_model = DepthAnything3.from_pretrained(str(ckpt_path))
+        if ckpt_path is not None and ckpt_path.is_dir() and (ckpt_path / 'model.safetensors').is_file() and (ckpt_path / 'config.json').is_file():
+            api_model = DepthAnything3.from_pretrained(str(ckpt_path), local_files_only=True)
             source = str(ckpt_path)
         else:
-            api_model = DepthAnything3.from_pretrained(ckpt_spec)
-            source = ckpt_spec
+            raise FileNotFoundError('Use a verified local DA3 checkpoint directory; remote fallback is disabled: ' + ckpt_spec)
         api_model = api_model.to(device=device)
         api_model.eval()
 

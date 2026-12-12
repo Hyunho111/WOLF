@@ -1,0 +1,130 @@
+{
+  "schema_version": 1,
+  "models": {
+    "metric3d-small": {
+      "family": "metric3d",
+      "variant": "small",
+      "source": {
+        "url": "https://github.com/YvanYin/Metric3D.git",
+        "commit": "eb5b6fac0dc155e4e52f576e304fbf11655ff339",
+        "tracked_patch": "patches/metric3d-local-tracked.patch",
+        "patch_sha256": "fc17d15854a50c011f503da30951e38267cc140df43106970c1dbe01e3957ae9",
+        "license_copy": "patches/METRIC3D_LICENSE",
+        "patched_files_sha256": {
+          "mono/model/backbones/ViT_DINO.py": "e7f79920d0e1f02075d16590d6d2f3a860826036d50277bc9cf1d1f45375a897",
+          "mono/model/backbones/ViT_DINO_reg.py": "195844edc8e11b946583bef2d780a6fe0039e4882d8bfbbc27727feb4e5d6f88",
+          "requirements_v2.txt": "240411ccbac028f77813e87591a4d4c1779334be51bc79e253c6d3c0c64b224f",
+          "training/mono/model/backbones/ViT_DINO_reg.py": "9e93bdc637ccc5882cdb35bc30c7c0c0f47512838057fb2f48475c0caa8c8fe9"
+        }
+      },
+      "directory": "Metric3D",
+      "height": 616,
+      "width": 1064,
+      "engine": "metric3d_small_616x1064_fp16.engine",
+      "weights": [
+        {
+          "path": "weight/metric_depth_vit_small_800k.pth",
+          "url": "https://huggingface.co/JUGGHM/Metric3D/resolve/80d2d1410afb4b23cd9d18c6be9144483d4b70b6/metric_depth_vit_small_800k.pth",
+          "sha256": "b34b2a2be9148054991cef7e417930e1320602ba7bc503b0ee4e7888543728f6",
+          "size": 150120967
+        }
+      ],
+      "weight_revision": "80d2d1410afb4b23cd9d18c6be9144483d4b70b6"
+    },
+    "metric3d-large": {
+      "family": "metric3d",
+      "variant": "large",
+      "source": {
+        "url": "https://github.com/YvanYin/Metric3D.git",
+        "commit": "eb5b6fac0dc155e4e52f576e304fbf11655ff339",
+        "tracked_patch": "patches/metric3d-local-tracked.patch",
+        "patch_sha256": "fc17d15854a50c011f503da30951e38267cc140df43106970c1dbe01e3957ae9",
+        "license_copy": "patches/METRIC3D_LICENSE",
+        "patched_files_sha256": {
+          "mono/model/backbones/ViT_DINO.py": "e7f79920d0e1f02075d16590d6d2f3a860826036d50277bc9cf1d1f45375a897",
+          "mono/model/backbones/ViT_DINO_reg.py": "195844edc8e11b946583bef2d780a6fe0039e4882d8bfbbc27727feb4e5d6f88",
+          "requirements_v2.txt": "240411ccbac028f77813e87591a4d4c1779334be51bc79e253c6d3c0c64b224f",
+          "training/mono/model/backbones/ViT_DINO_reg.py": "9e93bdc637ccc5882cdb35bc30c7c0c0f47512838057fb2f48475c0caa8c8fe9"
+        }
+      },
+      "directory": "Metric3D",
+      "height": 616,
+      "width": 1064,
+      "engine": "metric3d_large_616x1064_fp16.engine",
+      "weights": [
+        {
+          "path": "weight/metric_depth_vit_large_800k.pth",
+          "url": "https://huggingface.co/JUGGHM/Metric3D/resolve/80d2d1410afb4b23cd9d18c6be9144483d4b70b6/metric_depth_vit_large_800k.pth",
+          "sha256": "15328ffc42b528b95f188687418f6f03b3f123eb34ccdbd686c112abbea6d972",
+          "size": 1647972663
+        }
+      ],
+      "weight_revision": "80d2d1410afb4b23cd9d18c6be9144483d4b70b6"
+    },
+    "metric3d-giant2": {
+      "family": "metric3d",
+      "variant": "giant2",
+      "source": {
+        "url": "https://github.com/YvanYin/Metric3D.git",
+        "commit": "eb5b6fac0dc155e4e52f576e304fbf11655ff339",
+        "tracked_patch": "patches/metric3d-local-tracked.patch",
+        "patch_sha256": "fc17d15854a50c011f503da30951e38267cc140df43106970c1dbe01e3957ae9",
+        "license_copy": "patches/METRIC3D_LICENSE",
+        "patched_files_sha256": {
+          "mono/model/backbones/ViT_DINO.py": "e7f79920d0e1f02075d16590d6d2f3a860826036d50277bc9cf1d1f45375a897",
+          "mono/model/backbones/ViT_DINO_reg.py": "195844edc8e11b946583bef2d780a6fe0039e4882d8bfbbc27727feb4e5d6f88",
+          "requirements_v2.txt": "240411ccbac028f77813e87591a4d4c1779334be51bc79e253c6d3c0c64b224f",
+          "training/mono/model/backbones/ViT_DINO_reg.py": "9e93bdc637ccc5882cdb35bc30c7c0c0f47512838057fb2f48475c0caa8c8fe9"
+        }
+      },
+      "directory": "Metric3D",
+      "height": 616,
+      "width": 1064,
+      "engine": "metric3d_giant2_616x1064_fp16.engine",
+      "weights": [
+        {
+          "path": "weight/metric_depth_vit_giant2_800k.pth",
+          "url": "https://huggingface.co/JUGGHM/Metric3D/resolve/80d2d1410afb4b23cd9d18c6be9144483d4b70b6/metric_depth_vit_giant2_800k.pth",
+          "sha256": "22d64c4dec098fa56eb17b6f22b1fb7d16b4742c66a9c8ee73e7dae61c0d2a1b",
+          "size": 5510989187
+        }
+      ],
+      "weight_revision": "80d2d1410afb4b23cd9d18c6be9144483d4b70b6"
+    },
+    "da3-large": {
+      "family": "da3",
+      "variant": "da3metric-large",
+      "source": {
+        "url": "https://github.com/ByteDance-Seed/Depth-Anything-3.git",
+        "commit": "2c21ea849ceec7b469a3e62ea0c0e270afc3281a",
+        "tracked_patch": null,
+        "optional_submodules": [
+          {
+            "path": "da3_streaming/loop_utils/salad",
+            "url": "https://github.com/serizba/salad.git",
+            "commit": "6aede13a3f6c25750bf7fde10209c06cb73060bb"
+          }
+        ]
+      },
+      "directory": "Depth-Anything-3",
+      "height": 560,
+      "width": 1280,
+      "engine": "da3_da3metric-large_560x1280_fp16.engine",
+      "weights": [
+        {
+          "path": "weights/config.json",
+          "url": "https://huggingface.co/depth-anything/DA3METRIC-LARGE/resolve/4010e39f3634a45bc60553321fb49fb760bd594e/config.json",
+          "sha256": "a336f3e76fe375aaae17a9aed9130c9f2aa061535d317ec57dcb2f1f02e1dd53",
+          "size": 847
+        },
+        {
+          "path": "weights/model.safetensors",
+          "url": "https://huggingface.co/depth-anything/DA3METRIC-LARGE/resolve/4010e39f3634a45bc60553321fb49fb760bd594e/model.safetensors",
+          "sha256": "bbea5b0b3ee389849cffa7ddae89de064a90abd2b055fc5aa99aac68db324776",
+          "size": 1336734448
+        }
+      ],
+      "weight_revision": "4010e39f3634a45bc60553321fb49fb760bd594e"
+    }
+  }
+}

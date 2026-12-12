@@ -4,7 +4,7 @@ set -euo pipefail
 : "${DA3_PYTHON:?Set DA3_PYTHON to the model environment Python}"
 TOOLS_DIR="$(cd -- "$(dirname -- "${BASH_SOURCE[0]}")" && pwd)"
 DA3_MODEL="${DA3_MODEL:-da3metric-large}"
-DA3_CKPT="${DA3_CKPT:-depth-anything/DA3METRIC-LARGE}"
+: "${DA3_CKPT:?Set DA3_CKPT to a verified local checkpoint directory (see MODEL_ASSETS.md)}"
 ENGINE_DIR="${ENGINE_DIR:-$TOOLS_DIR/da3_trt_engines}"
 INPUT_H="${INPUT_H:-560}"
 INPUT_W="${INPUT_W:-1280}"

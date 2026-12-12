@@ -53,19 +53,25 @@ https://github.com/user-attachments/assets/14032ef9-3344-4c7c-85db-192564f1c354
 
 ## Quick start
 
-Build and run WOLF with Docker on a machine with a compatible NVIDIA GPU.
-See [Docker setup](DOCKER.md) for installation requirements.
+Use a Linux x86_64 host with Docker, an NVIDIA GPU and the NVIDIA Container
+Toolkit; see [Docker setup](DOCKER.md) for requirements and model choices.
 
 ```bash
 git clone --recurse-submodules https://github.com/Hyunho111/WOLF.git
 cd WOLF
 docker build --platform linux/amd64 -f docker/Dockerfile -t wolf:local .
-python3 docker/run_wolf.py --list-presets
+docker build --platform linux/amd64 -f docker/Dockerfile --target model-tools -t wolf:model-tools .
+python3 docker/prepare_model.py --model metric3d-small --output "$HOME/wolf-models/metric3d-small"
 ```
 
-Prepare a sequence using [DATA_PREPARATION.md](DATA_PREPARATION.md), then supply
-the model source and existing engine described in [MODEL_ASSETS.md](MODEL_ASSETS.md).
-Datasets, weights and engines are not bundled.
+The last command downloads the pinned model source and weights, checks their
+hashes, and builds a TensorRT engine on your GPU. It then runs an inference check
+in both the preparation and WOLF runtime images. Use a **new asset directory**;
+existing models and engines are never overwritten. The images share their GPU
+libraries; model sources, weights and engines are stored outside them.
+See [model assets and terms](MODEL_ASSETS.md).
+
+Prepare a sequence using [DATA_PREPARATION.md](DATA_PREPARATION.md), then run:
 
 ```bash
 mkdir -p "$HOME/wolf-results"
@@ -73,17 +79,17 @@ python3 docker/run_wolf.py \
   --preset cu_u21_wolf \
   --dataset /absolute/path/to/prepared/urban21/dataset \
   --output "$HOME/wolf-results/cu_u21_wolf_run1" \
-  --model-root /absolute/path/to/Metric3D \
-  --engine-dir /absolute/path/to/metric3d-engines \
+  --model-root "$HOME/wolf-models/metric3d-small/Metric3D" \
+  --engine-dir "$HOME/wolf-models/metric3d-small/engines" \
   --dry-run
 ```
 
-Replace the paths and repeat without `--dry-run` to execute. Use a **new output
-directory** and one model environment per run. Results include the resolved
-configuration, `run.log` and trajectory CSVs. See [Docker](DOCKER.md) for the
-dependency check, other models and image verification status; see
-[INSTALLATION.md](INSTALLATION.md) for native installation. Four shared
-configuration files provide 92 supported presets without one file per sequence.
+Replace the dataset path, inspect the dry-run, and repeat without `--dry-run`
+to execute. Use a new output directory and run one sequence/model at a time.
+Results include the resolved configuration, `run.log` and trajectory CSVs.
+List all 92 presets with `python3 docker/run_wolf.py --list-presets`.
+See [Docker](DOCKER.md) for other models and [INSTALLATION.md](INSTALLATION.md)
+for native installation.
 
 ## License
 
